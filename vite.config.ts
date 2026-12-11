@@ -18,6 +18,9 @@ const PAGES_DIR = r("./pages");
 /** 정식 도메인. src/data/shortlinks.ts 의 SITE 와 같은 값입니다 */
 const SITE = "https://kimpyun.zip";
 
+/** 네이버 서치어드바이저 소유 확인 토큰 */
+const NAVER_SITE_VERIFICATION = "3411cdadbe1fe3d3cce89ed8b47963b8b24b3be2";
+
 /** 06번 다크 모드의 --surface 토큰과 일치해야 합니다 (src/index.css) */
 const THEME = { light: "#edecea", dark: "#1c1b1a" } as const;
 
@@ -167,6 +170,9 @@ function renderHead(page: PageMeta): string {
     `<link rel="discord:component-embed" type="application/json" href="%VITE_SITE_ORIGIN%/embed.json">`,
     "",
     `<link rel="preload" href="/fonts/SUITE-Variable.woff2" as="font" type="font/woff2" crossorigin />`,
+    "",
+    // 네이버 서치어드바이저 사이트 소유 확인. 지우면 소유 확인이 풀립니다.
+    meta("name", "naver-site-verification", NAVER_SITE_VERIFICATION),
   ].join("\n    ");
 }
 
