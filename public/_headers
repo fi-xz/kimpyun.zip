@@ -13,3 +13,8 @@
 
 /*.png
   Cache-Control: public, max-age=604800
+
+# staging 커스텀 도메인이 검색 결과에 프로덕션과 중복으로 뜨지 않게 합니다.
+# 호스트가 다르면 이 규칙은 무시되므로 프로덕션에는 영향이 없습니다.
+https://staging.kimpyun.zip/*
+  X-Robots-Tag: noindex
