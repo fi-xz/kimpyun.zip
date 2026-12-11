@@ -14,6 +14,10 @@
 /*.png
   Cache-Control: public, max-age=604800
 
+# 브라우저 XML 보기 화면이 CSP 에 막혀 깨지므로 sitemap 에서만 뺍니다(스크립트 없음).
+/sitemap.xml
+  ! Content-Security-Policy
+
 # staging 커스텀 도메인이 검색 결과에 프로덕션과 중복으로 뜨지 않게 합니다.
 # 호스트가 다르면 이 규칙은 무시되므로 프로덕션에는 영향이 없습니다.
 https://staging.kimpyun.zip/*
